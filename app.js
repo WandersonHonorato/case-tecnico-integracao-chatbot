@@ -16,7 +16,10 @@ function createApp(options = {}) {
 
   const suriApiClient =
     options.suriApiClient ||
-    new SuriApiClient({ baseUrl: env.suriApiBaseUrl, token: env.suriApiToken, sendMessagePath: env.suriSendMessagePath,
+    new SuriApiClient({
+      baseUrl: env.suriApiBaseUrl,
+      token: env.suriApiToken,
+      sendMessagePath: env.suriSendMessagePath,
     });
 
   const app = express();
@@ -39,7 +42,6 @@ function createApp(options = {}) {
   // Arquivos estáticos
   app.use('/files', express.static(path.join(__dirname, 'public', 'files')));
 
-
   app.get('/health', (_req, res) => {
     res.status(200).json({ status: 'ok', service: 'suri-segunda-via-boleto' });
   });
@@ -53,4 +55,8 @@ function createApp(options = {}) {
   return app;
 }
 
-module.exports = { createApp };
+// Instancia o app para a Vercel usar como exportação padrão
+const app = createApp();
+app.createApp = createApp;
+
+module.exports = app;
