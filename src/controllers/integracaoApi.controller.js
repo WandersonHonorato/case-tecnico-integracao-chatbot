@@ -32,7 +32,7 @@ function createIntegracaoApiController(repository, suriApiClient) {
       // condicional para caso o CPF vazio ou não seja enviado corretamente
       if (!cpfBruto || !String(cpfBruto).trim()) {
         await suriApiClient.enviarMensagemTexto(contactId, MENSAGENS.cpfAusente);
-        res.status(400).json({ erro: false, error: 'Cpf vazio ou não enviado corretamente, cpf é obrigatório' });
+        res.status(400).json({ error: false, message: 'Cpf vazio ou não enviado corretamente, cpf é obrigatório' });
         return;
       }
 
